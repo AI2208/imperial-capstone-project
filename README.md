@@ -16,7 +16,6 @@ The core process is as follows:
 
 Minimal information and domain context is provided about these functions, and the goal is to evolve your strategy over time to find the maximising inputs. The skills involved, such as iterative problem-solving and adaptive reasoning, are highly relevant for real-world ML projects and other similar competitions in this space.
 
----
 
 ## 2. Function Inputs & Outputs
 
@@ -39,7 +38,6 @@ All the information provided about the functions themselves has been provided in
 | Function 7 | 6D array | 1D array | Maximise | You're tasked with optimising an ML model by tuning six hyperparameters, for example learning rate, regularisation strength or number of hidden layers. The function you're maximising is the model's performance score (such as accuracy or F1), but since the relationship between inputs and output isn't known, it's treated as a black-box function. Because this is a commonly used model, you might benefit from researching best practices or literature to guide your initial search space. Your goal is to find the combination of hyperparameters that yields the highest possible performance. |
 | Function 8 | 8D array | 1D array | Maximise | You're optimising an eight-dimensional black-box function, where each of the eight input parameters affects the output, but the internal mechanics are unknown. Your objective is to find the parameter combination that maximises the function's output, such as performance, efficiency or validation accuracy. Because the function is high-dimensional and likely complex, global optimisation is hard, so identifying strong local maxima is often a practical strategy. For example, imagine you're tuning an ML model with eight hyperparameters: learning rate, batch size, number of layers, dropout rate, regularisation strength, activation function (numerically encoded), optimiser type (encoded) and initial weight range. Each input set returns a single validation accuracy score between 0 and 1. |
 
----
 
 ## 3. Challenge Objectives
 
@@ -51,7 +49,6 @@ The key challenges are:
 - Some functions are noisy, which can potentially require repeat queries or make modelling more complex.
 - Strict evaluation budget — we can only query one data point per week during the project. Furthermore, the initial datasets were also limited in size.
 
----
 
 ## 4. Technical Approach
 
@@ -74,7 +71,6 @@ Across the eight functions my approach settled into a consistent three-phase pat
 
 **What changed since the early rounds.** My initial plan leaned more heavily on manual intuition and on comparing different surrogate models. In practice the surrogate comparison was not as informative as I hoped — the Matérn-2.5 GP held up well across all the BO problems — and most of the per-round value came from refining the acquisition stage (Sobol pool size, diversity filtering, trust-region geometry) rather than from changing the surrogate itself. The biggest behavioural shift on the BO side was the move from a single global EI pool to the blended global-plus-trust-region search, which is what unlocked the late-round improvements on F4 and F8. F5's hill-climb, by contrast, was largely fixed from round 1 and only its step size was adjusted as gains slowed.
 
----
 
 ## 5. Setup
 
@@ -101,7 +97,6 @@ jupyter lab notebooks/
 
 Each notebook is self-contained: running it top-to-bottom reproduces the full observation log and re-exports `data/function_N/all_observations.csv`.
 
----
 
 ## Project Structure
 
